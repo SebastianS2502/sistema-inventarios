@@ -91,20 +91,16 @@
           >
         </div>
 
-        <!-- Tallas y cantidades -->
+        <!-- Tallas y cantidades (18 a 46) -->
         <div>
-          <label for="tallas" class="mb-1 block text-sm font-medium text-slate-700">Tallas y cantidades</label>
-          <input
-            id="tallas"
-            name="tallas"
-            type="text"
-            autocomplete="off"
-            inputmode="numeric"
-            placeholder="Ej: 38:2, 39:1, 40:3"
-            required
-            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-base outline-none transition focus:border-slate-900 focus:bg-white focus:ring-2 focus:ring-slate-900/10"
-          >
-          <p class="mt-1 text-xs text-slate-500">Formato: talla:cantidad separados por coma.</p>
+          <div class="mb-2 flex items-baseline justify-between gap-2">
+            <span class="block text-sm font-medium text-slate-700">Tallas y cantidades</span>
+            <span class="text-xs text-slate-500">18 a 46</span>
+          </div>
+          <div id="tallas-grid" class="grid grid-cols-4 gap-2 sm:grid-cols-5">
+            <!-- Los inputs de cada talla se generan en js/bodega.js -->
+          </div>
+          <p class="mt-2 text-xs text-slate-500">Escribe la cantidad de pares en cada talla. Deja vacío lo que no tengas.</p>
         </div>
 
         <button

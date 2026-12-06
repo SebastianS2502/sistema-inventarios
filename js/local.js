@@ -103,10 +103,40 @@ document.addEventListener("keydown", (event) => {
 const lista = $("lista-zapatos");
 const vacio = $("vacio");
 const contador = $("contador");
+const buscador = $("buscar-zapatos");
+const filtroTalla = $("filtro-talla");
 
-let zapatos = [];
+// Tallas 18 a 46 disponibles en el filtro.
+for (let talla = 18; talla <= 46; talla++) {
+  const opcion = document.createElement("option");
+  opcion.value = String(talla);
+  opcion.textContent = `Talla ${talla}`;
+  filtroTalla.appendChild(opcion);
+}
+
+let todosLosZapatos = [];
 let zapatoSeleccionado = null;
 const zapatosPorId = new Map();
+
+function normalizarTexto(texto) {
+  return String(texto ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+function filtrarZapatos() {
+  const termino = normalizarTexto(buscador.value);
+  const talla = filtroTalla.value;
+
+  return todosLosZapatos.filter((zapato) => {
+    const coincideTexto =
+      !termino || normalizarTexto(`${zapato.marca || ""} ${zapato.color || ""}`).includes(termino);
+    const coincideTalla = !talla || Number(zapato.tallas?.[talla]) > 0;
+    return coincideTexto && coincideTalla;
+  });
+}
 
 function tarjetaHtml(zapato) {
   const tallas = zapato.tallas || {};
@@ -154,13 +184,21 @@ function tarjetaHtml(zapato) {
     </article>`;
 }
 
-function renderizar() {
-  contador.textContent = String(zapatos.length);
-  vacio.classList.toggle("hidden", zapatos.length > 0);
+function renderizarCatalogo() {
+  const zapatosVisibles = filtrarZapatos();
+
+  contador.textContent = String(zapatosVisibles.length);
+
+  if (todosLosZapatos.length === 0) {
+    vacio.textContent = "La bodega aún no ha subido zapatos.";
+  } else if (zapatosVisibles.length === 0) {
+    vacio.textContent = "No se encontraron zapatos con esa búsqueda o talla.";
+  }
+  vacio.classList.toggle("hidden", zapatosVisibles.length > 0);
 
   lista.querySelectorAll("article").forEach((el) => el.remove());
   const fragmento = document.createDocumentFragment();
-  for (const zapato of zapatos) {
+  for (const zapato of zapatosVisibles) {
     const contenedor = document.createElement("div");
     contenedor.innerHTML = tarjetaHtml(zapato).trim();
     fragmento.appendChild(contenedor.firstElementChild);
@@ -168,26 +206,29 @@ function renderizar() {
   lista.appendChild(fragmento);
 }
 
+// El filtrado es local: no se hacen consultas extra a Firestore.
+buscador.addEventListener("input", renderizarCatalogo);
+filtroTalla.addEventListener("change", renderizarCatalogo);
+
 lista.addEventListener("click", (event) => {
   const boton = event.target.closest("[data-pedir]");
   if (!boton) return;
-  const zapato = zapatos.find((z) => z.id === boton.dataset.pedir);
+  const zapato = zapatosPorId.get(boton.dataset.pedir);
   if (zapato) abrirPedido(zapato);
 });
 
 onSnapshot(
   collection(db, "zapatos"),
   (snapshot) => {
-    zapatos = snapshot.docs
+    todosLosZapatos = snapshot.docs
       .map((doc) => ({ id: doc.id, ...doc.data() }))
       .filter((zapato) => zapato.activo !== false)
       .sort((a, b) => (b.creadoEn?.toMillis?.() || 0) - (a.creadoEn?.toMillis?.() || 0));
 
     zapatosPorId.clear();
-    for (const zapato of zapatos) zapatosPorId.set(zapato.id, zapato);
+    for (const zapato of todosLosZapatos) zapatosPorId.set(zapato.id, zapato);
 
-    if (zapatos.length === 0) vacio.textContent = "La bodega aún no ha subido zapatos.";
-    renderizar();
+    renderizarCatalogo();
     renderizarMisPedidos();
   },
   (error) => {

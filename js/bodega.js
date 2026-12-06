@@ -9,26 +9,47 @@ import {
 import { db } from "./firebase-config.js";
 import { $, escaparHtml, comprimirYSubirImagen } from "./utils.js";
 
-// --- Parseo de tallas: "38:2, 39:1" -> { "38": 2, "39": 1 } ---
-function parsearTallas(texto) {
+// --- Tallas: inputs numéricos de la 18 a la 46 (bebés, niños y adultos) ---
+const TALLA_MIN = 18;
+const TALLA_MAX = 46;
+
+const tallasGrid = $("tallas-grid");
+
+for (let talla = TALLA_MIN; talla <= TALLA_MAX; talla++) {
+  const celda = document.createElement("label");
+  celda.className =
+    "flex flex-col items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-1 py-2";
+  celda.innerHTML = `
+    <span class="text-[11px] font-semibold text-slate-500">Talla ${talla}</span>
+    <input
+      type="number"
+      inputmode="numeric"
+      min="0"
+      step="1"
+      placeholder="0"
+      data-talla="${talla}"
+      aria-label="Cantidad de pares en talla ${talla}"
+      class="w-full rounded-lg border border-slate-300 bg-white px-1 py-2 text-center text-base font-semibold outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
+    >
+  `;
+  tallasGrid.appendChild(celda);
+}
+
+function leerTallas() {
   const tallas = {};
 
-  for (const parte of texto.split(",")) {
-    const limpio = parte.trim();
-    if (!limpio) continue;
+  for (const input of tallasGrid.querySelectorAll("input[data-talla]")) {
+    if (input.value.trim() === "") continue;
 
-    const [talla, cantidadTexto] = limpio.split(":").map((s) => s.trim());
-    const cantidad = Number(cantidadTexto);
-
-    if (!talla || !/^\d+(\.5)?$/.test(talla) || !Number.isInteger(cantidad) || cantidad <= 0) {
-      throw new Error(`Talla inválida: "${limpio}". Usa el formato 38:2, 39:1.`);
+    const cantidad = Number(input.value);
+    if (!Number.isInteger(cantidad) || cantidad < 0) {
+      throw new Error(`Cantidad inválida en la talla ${input.dataset.talla}. Usa números enteros.`);
     }
-
-    tallas[talla] = (tallas[talla] || 0) + cantidad;
+    if (cantidad > 0) tallas[input.dataset.talla] = cantidad;
   }
 
   if (Object.keys(tallas).length === 0) {
-    throw new Error("Ingresa al menos una talla con su cantidad.");
+    throw new Error("Ingresa al menos una talla con cantidad mayor a cero.");
   }
 
   return tallas;
@@ -39,7 +60,6 @@ const form = $("form-zapato");
 const inputFoto = $("foto");
 const inputMarca = $("marca");
 const inputColor = $("color");
-const inputTallas = $("tallas");
 const btnGuardar = $("btn-guardar");
 const estadoForm = $("estado-form");
 const previewWrap = $("preview-wrap");
@@ -62,7 +82,6 @@ form.addEventListener("submit", async (event) => {
   const file = inputFoto.files?.[0];
   const marca = inputMarca.value.trim();
   const color = inputColor.value.trim();
-  const tallasTexto = inputTallas.value.trim();
 
   if (!file) return alert("Selecciona o toma una foto del zapato.");
   if (!marca) return alert("Ingresa la marca.");
@@ -70,7 +89,7 @@ form.addEventListener("submit", async (event) => {
 
   let tallas;
   try {
-    tallas = parsearTallas(tallasTexto);
+    tallas = leerTallas();
   } catch (error) {
     return alert(error.message);
   }

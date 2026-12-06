@@ -87,6 +87,31 @@
         <span id="contador" class="rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-semibold text-slate-700">0</span>
       </div>
 
+      <!-- Buscador y filtro por talla -->
+      <div class="mb-3 space-y-2">
+        <div class="relative">
+          <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400" aria-hidden="true">🔍</span>
+          <input
+            id="buscar-zapatos"
+            type="search"
+            autocomplete="off"
+            placeholder="Buscar por marca o color..."
+            aria-label="Buscar por marca o color"
+            class="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-base outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
+          >
+        </div>
+        <div>
+          <label for="filtro-talla" class="sr-only">Filtrar por talla</label>
+          <select
+            id="filtro-talla"
+            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
+          >
+            <option value="">Todas</option>
+            <!-- Las tallas 18 a 46 se generan en js/local.js -->
+          </select>
+        </div>
+      </div>
+
       <div id="lista-zapatos" class="space-y-4">
         <p id="vacio" class="rounded-2xl bg-white p-6 text-center text-sm text-slate-500 shadow-sm">
           Cargando catálogo...

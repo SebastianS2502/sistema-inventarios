@@ -9,8 +9,8 @@ No requiere instalación ni compilación: es HTML, Tailwind CSS (CDN) y JavaScri
 | Archivo | Rol | Funciones |
 | --- | --- | --- |
 | `index.html` | Acceso | Login por clave. Redirige según el rol (local, bodega o jefe). |
-| `bodega.html` | Bodega | Agrega zapatos con foto, tallas y cantidades; recibe pedidos en tiempo real con alerta sonora y cambia su estado. |
-| `local.html` | Local / Vendedor | Consulta el catálogo, hace pedidos por talla y cantidad, pide zapatos no registrados con foto y sigue el estado de sus pedidos. |
+| `bodega.html` | Bodega | Agrega zapatos con foto y cantidades por talla (18 a 46, para niños y adultos); recibe pedidos en tiempo real con alerta sonora y cambia su estado. |
+| `local.html` | Local / Vendedor | Consulta el catálogo con buscador por marca/color y filtro por talla, hace pedidos por talla y cantidad, pide zapatos no registrados con foto y sigue el estado de sus pedidos. |
 
 **Claves de prueba** (definidas en `js/login.js`):
 
