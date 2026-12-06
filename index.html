@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Zapatería | Acceso</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased">
+  <main class="min-h-screen flex items-center justify-center px-4 py-8">
+    <div class="w-full max-w-sm">
+
+      <!-- Encabezado -->
+      <div class="text-center mb-6">
+        <div class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-900 text-3xl shadow-lg">
+          👟
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight">Acceso Zapatería</h1>
+        <p class="mt-1 text-sm text-slate-500">Ingresa tu clave para continuar</p>
+      </div>
+
+      <!-- Formulario -->
+      <form id="form-login" class="rounded-2xl bg-white p-5 shadow-xl shadow-slate-200/60 space-y-4" novalidate>
+
+        <div>
+          <label for="clave" class="mb-1 block text-sm font-medium text-slate-700">Clave de acceso</label>
+          <input
+            id="clave"
+            type="password"
+            autocomplete="current-password"
+            placeholder="••••••••"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-base outline-none transition focus:border-slate-900 focus:bg-white focus:ring-2 focus:ring-slate-900/10"
+          >
+          <p id="error-clave" class="mt-2 hidden text-sm text-red-600">Clave incorrecta</p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-xl bg-slate-900 px-4 py-3.5 text-base font-semibold text-white transition active:scale-[0.98] active:bg-slate-800"
+        >
+          Ingresar
+        </button>
+      </form>
+
+      <!-- Prueba de conexión -->
+      <div class="mt-6 text-center">
+        <button
+          id="btn-probar-db"
+          type="button"
+          class="text-xs font-medium text-slate-400 underline underline-offset-2 transition hover:text-slate-600 disabled:opacity-50"
+        >
+          Probar Base de Datos
+        </button>
+        <p id="estado-db" class="mt-2 h-4 text-xs text-slate-500"></p>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./js/login.js"></script>
+</body>
+</html>

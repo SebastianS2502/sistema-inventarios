@@ -1,0 +1,16 @@
+/* Estilos personalizados (complementan Tailwind CSS). */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Evita el resaltado azul al tocar botones y enlaces en móvil. */
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* La foto del formulario se muestra siempre recortada y sin deformarse. */
+img {
+  max-width: 100%;
+}
